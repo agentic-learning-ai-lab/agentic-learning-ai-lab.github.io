@@ -16,7 +16,8 @@ bibtex: |
     year        = {2026},
     doi         = {10.5281/zenodo.24356797}
   }
-links: {}
+links:
+  arxiv: https://arxiv.org/abs/2611.35007
 ---
 
 ## Overview

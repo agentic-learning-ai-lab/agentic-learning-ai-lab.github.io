@@ -12,6 +12,7 @@
   project_page: true
   report_number: AGL-TR-2026-04
   doi: 10.5281/zenodo.24356797
+  arxiv: 'https://arxiv.org/abs/2611.35007'
   enable_full_paper: true
   tags:
     - world-models
