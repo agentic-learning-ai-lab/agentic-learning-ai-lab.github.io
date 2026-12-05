@@ -25,7 +25,7 @@ BabyCL learns visual representations and word–image associations from a child�
 
 ## How BabyCL learns {data-toc=Method}
 
-<ol class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-3 tw-gap-3 !tw-list-none !tw-pl-0" aria-label="BabyCL training pipeline">
+<ol role="list" class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-3 tw-gap-3 !tw-list-none !tw-pl-0" aria-label="BabyCL training pipeline">
   <li class="tw-rounded-lg tw-bg-[var(--card-bg)] tw-p-4 !tw-m-0"><strong class="tw-block tw-mb-1">Watch in order</strong><span>Read headcam frames and aligned speech as one chronological stream.</span></li>
   <li class="tw-rounded-lg tw-bg-[var(--card-bg)] tw-p-4 !tw-m-0"><strong class="tw-block tw-mb-1">Group frames into events</strong><span>Cluster nearby frames into segments, adjusting boundaries to avoid cutting through utterances.</span></li>
   <li class="tw-rounded-lg tw-bg-[var(--card-bg)] tw-p-4 !tw-m-0"><strong class="tw-block tw-mb-1">Replay and learn</strong><span>Sample from separate visual and image–text memories to train a shared visual encoder.</span></li>
@@ -44,7 +44,7 @@ On Labeled-S four-alternative forced choice (4AFC), the model is given a target 
 | Offline CVCL | 57.31 | 60.17 | 37.22 | 63.08 |
 | One-Pass CVCL | 27.52 | 18.36 | 2.92 | 52.22 |
 | Continual CVCL | 40.72 | 40.11 | 13.32 | 58.63 |
-| **BabyCL** | **42.72** | **44.95** | **25.60** | **61.32** |
+| **BabyCL** | 42.72 | 44.95 | 25.60 | 61.32 |
 
 </div>
 
