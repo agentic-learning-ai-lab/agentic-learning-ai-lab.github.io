@@ -186,6 +186,7 @@
   pdf: 'https://arxiv.org/pdf/2606.05115'
   permalink: baby-cl
   enable_full_paper: true
+  project_page: true
   tags:
     - human-like-learning
     - continual-learning
