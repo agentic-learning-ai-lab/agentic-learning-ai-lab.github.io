@@ -37,6 +37,8 @@ Both replay memories keep recent examples in a first-in, first-out buffer and re
 
 On Labeled-S four-alternative forced choice (4AFC), the model is given a target word and must pick its referent from four images. BabyCL scores **42.72%**, compared with **40.72%** for Continual CVCL, which uses the same streaming setup and replay but only the image–text objective. The shuffled, 400-epoch offline CVCL reference is still higher at **57.31%**. BabyCL also improves both visual linear probes over Continual CVCL.
 
+<div class="tw-max-w-full tw-overflow-x-auto" role="region" aria-label="SAYCam benchmark results" tabindex="0">
+
 | Training method | Labeled-S 4AFC | Labeled-S linear | mini-ImageNet linear | Visual Two-Word Test |
 | :-- | --: | --: | --: | --: |
 | Offline CVCL | 57.31 | 60.17 | 37.22 | 63.08 |
@@ -44,9 +46,11 @@ On Labeled-S four-alternative forced choice (4AFC), the model is given a target 
 | Continual CVCL | 40.72 | 40.11 | 13.32 | 58.63 |
 | **BabyCL** | **42.72** | **44.95** | **25.60** | **61.32** |
 
+</div>
+
 *Accuracy (%) as shown on the [NeurIPS 2026 BabyVLM Workshop poster](https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view). Offline CVCL is a non-streaming reference, not a matched chronological baseline.*
 
-## What the model pays attention to {data-toc=Visualizations}
+## Segment retrieval and word localization {data-toc=Visualizations}
 
 ![Nearest-neighbor event retrieval across SAYCam recordings. The yellow top row shows the queries; the blue rows show retrieved segments from other sessions, including similar play, reading, and kitchen scenes.](https://cdn.agenticlearning.ai/331efead789bde95/nn_new_new.webp){width=950}
 
