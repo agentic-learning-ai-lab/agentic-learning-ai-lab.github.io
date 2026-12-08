@@ -14,7 +14,7 @@ bibtex: |
     institution = {Agentic Learning AI Lab, New York University},
     number      = {AGL-TR-2026-03},
     year        = {2026},
-    doi         = {10.5281/zenodo.24160383}
+    doi         = {10.5281/zenodo.24968993}
   }
 ---
 
