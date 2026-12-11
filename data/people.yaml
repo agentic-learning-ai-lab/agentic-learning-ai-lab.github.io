@@ -331,3 +331,12 @@
   description: "Donggyun Kim is a postdoctoral researcher at the KAIST Institute of Information Electronics, working with Prof. Seunghoon Hong in the Vision and Learning Lab. Previously, he was a visiting scholar at the Agentic Learning AI Lab at NYU. He received his Ph.D. in Computer Science from KAIST, advised by Prof. Seunghoon Hong. His current research interests include computationally efficient learning, meta-learning, and continual learning toward building lifelong and general-purpose AI."
   google_scholar: "g_CtB50AAAAJ"
   current: false
+-
+  name: "Kangsan Kim"
+  image: "/assets/images/people/kangsan_kim.jpg"
+  position: "Visiting PhD Student"
+  webpage: "https://kangsankim07.github.io/"
+  permalink: "kangsan-kim"
+  description: "Kangsan Kim is a Ph.D. student in the MLAI Lab at KAIST, advised by Prof. Sung Ju Hwang. He was an Applied Scientist Intern at Amazon and a visiting scholar at New York University, where he collaborated with Prof. Mengye Ren. Kangsan develops AI agents that learn from experience and adapt their reasoning to the task at hand. He studies how agents transfer memories across domains and how smaller models can learn from the experience of more capable agents. His work also explores how agents combine evidence across modalities and viewpoints to understand long videos and how they decide where to focus when reasoning time is limited."
+  google_scholar: "9awek3YAAAAJ"
+  current: false
