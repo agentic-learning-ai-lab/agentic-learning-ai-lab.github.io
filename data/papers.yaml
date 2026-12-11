@@ -235,6 +235,28 @@
   date: 2026-05-15T00:00:00.000Z
   journal: 'Advances in Neural Information Processing Systems 39 (NeurIPS 2026)'
   is_recent: true
+- title: 'Memory Transfer Learning: How Memories are Transferred Across Domains in Coding Agents'
+  image: /assets/images/papers/memory_transfer_learning.png
+  authors:
+    - Kangsan Kim
+    - Minki Kang
+    - Taeil Kim
+    - Yanlai Yang
+    - Mengye Ren
+    - Sung Ju Hwang
+  short_abstract: We show that coding agents get better by reusing memories from other kinds of coding tasks, and that general lessons help more than step-by-step records.
+  abstract: 'Memory-based self-evolution has emerged as a promising paradigm for coding agents. However, existing approaches typically restrict memory utilization to homogeneous task domains, failing to leverage the shared infrastructural foundations, such as runtime environments and programming languages, that exist across diverse real-world coding problems. To address this limitation, we investigate Memory Transfer Learning (MTL) by harnessing a unified memory pool from heterogeneous domains. We evaluate performance across 6 coding benchmarks using four memory representations, ranging from concrete traces to abstract insights. Our experiments demonstrate that cross-domain memory improves average performance by 3.7%, primarily by transferring meta-knowledge, such as validation routines, rather than task-specific code. Importantly, we find that abstraction dictates transferability; high-level insights generalize well, whereas low-level traces often induce negative transfer due to excessive specificity. Furthermore, we show that transfer effectiveness scales with the size of the memory pool, and memory can be transferred even between different models. Our work establishes empirical design principles for expanding memory utilization beyond single-domain silos.'
+  arxiv: 'https://arxiv.org/abs/2604.14004'
+  pdf: 'https://arxiv.org/pdf/2604.14004'
+  webpage: 'https://memorytransfer.github.io/'
+  permalink: memory-transfer-learning
+  tags:
+    - continual-learning
+    - llm-reasoning
+    - test-time-learning
+  date: 2026-04-15T00:00:00.000Z
+  journal: CoRR
+  is_recent: true
 - title: The Self Requires Learning
   image: /assets/images/papers/the_self_requires_learning.png
   authors:
