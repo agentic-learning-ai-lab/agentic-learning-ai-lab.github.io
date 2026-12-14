@@ -22,7 +22,7 @@
   position: "PhD Student"
   webpage: "https://jacklu-me.com/"
   permalink: "jack-lu"
-  description: "Jack Lu is a PhD student in Computer Science at NYU Courant, advised by Prof. Mengye Ren in the CILVR lab. His research is supported by the NSERC PGS-D Scholarship. Prior to joining NYU, he got his Bachelor’s degree in Computer Science and Mathematics at the University of Waterloo. Recently, his work focused on generative modeling, few-shot learning, and AI-assisted design."
+  description: "Jack Lu is a PhD candidate in Computer Science at NYU Courant, advised by Prof. Mengye Ren in the CILVR lab and supported by the NSERC PGS-D Scholarship. He studies reasoning and adaptation in LLMs and embodied agents, as well as world models that agents can learn and plan in. He is currently a Visiting Researcher at Meta working on recursive self-improvement, and he spent summer 2026 on reasoning VLAs and world models at NVIDIA. Before these, he did research and engineering for autonomous driving and ML for health at NVIDIA, Waabi and Uber ATG, IBM, and DarwinAI. He received his Bachelor’s degree in Computer Science and Mathematics from the University of Waterloo."
   google_scholar: "iN5SFdsAAAAJ"
   current: true
 - 
@@ -98,6 +98,15 @@
   google_scholar: "y_7wqtIAAAAJ"
   current: true
 -
+  name: "Jin-Seop Lee"
+  image: "/assets/images/people/jin_seop_lee.jpg"
+  position: "Visiting PhD Student"
+  webpage: "https://jinsuby.github.io/"
+  permalink: "jin-seop-lee"
+  description: "Jin-Seop Lee is a Ph.D. student at Sungkyunkwan University and a visiting Ph.D. student in the Agentic Learning AI Lab at NYU. At Sungkyunkwan University, he works with Prof. Jee-Hyong Lee in the Information & Intelligence System Lab. Previously, he was a visiting researcher at Nanyang Technological University, working with Prof. Jaehong Yoon and Prof. Boyang Albert Li. His current research interests include human-centered AI agents, personal world models, and proactive AI. At NYU, he is working with Prof. Mengye Ren toward building a J.A.R.V.I.S.-like AI assistant that provides assistance aligned with human intent, understands individual user preferences, and continually develops its proactive assistance skills."
+  google_scholar: "6oAkrhMAAAAJ"
+  current: true
+-
   name: "Xavier (Xiaoyang) Jiang"
   image: "/assets/images/people/xavier_jiang.jpg"
   position: "Master Student"
@@ -168,6 +177,15 @@
   permalink: "hyunkyung-bae"
   description: "Hyunkyung Bae is an M.S. student in Computer Science at NYU Courant, advised by Prof. Mengye Ren. Her research focuses on efficient large-model inference and KV-cache compression. Prior to NYU, she was an NLP Researcher at LG AI Research, working on post-training and document-centric large language models. She received her M.S. from Seoul National University and B.S. from POSTECH."
   google_scholar: "e-HtQI4AAAAJ"
+  current: true
+-
+  name: "Charles O'Hanlon"
+  image: "/assets/images/people/charles_ohanlon.jpg"
+  position: "Master Student"
+  webpage: ""
+  permalink: "charles-ohanlon"
+  description: "Charles is an M.S. student in Computer Science at New York University’s Courant Institute of Mathematical Sciences. He is advised by Prof. Mengye Ren, and works with Ying Wang. His research interests include generalization, sample-efficient learning, latent space geometry, multimodal learning, and world models for planning and control. He earned his B.S. in Computer Science with a minor in Mathematics from California Polytechnic State University, San Luis Obispo."
+  google_scholar: ""
   current: true
 -
   name: "Weizhen Zhou"
@@ -312,4 +330,13 @@
   permalink: "donggyun-kim"
   description: "Donggyun Kim is a postdoctoral researcher at the KAIST Institute of Information Electronics, working with Prof. Seunghoon Hong in the Vision and Learning Lab. Previously, he was a visiting scholar at the Agentic Learning AI Lab at NYU. He received his Ph.D. in Computer Science from KAIST, advised by Prof. Seunghoon Hong. His current research interests include computationally efficient learning, meta-learning, and continual learning toward building lifelong and general-purpose AI."
   google_scholar: "g_CtB50AAAAJ"
+  current: false
+-
+  name: "Kangsan Kim"
+  image: "/assets/images/people/kangsan_kim.jpg"
+  position: "Visiting PhD Student"
+  webpage: "https://kangsankim07.github.io/"
+  permalink: "kangsan-kim"
+  description: "Kangsan Kim is a Ph.D. student in the MLAI Lab at KAIST, advised by Prof. Sung Ju Hwang. He was an Applied Scientist Intern at Amazon and a visiting scholar at New York University, where he collaborated with Prof. Mengye Ren. Kangsan develops AI agents that learn from experience and adapt their reasoning to the task at hand. He studies how agents transfer memories across domains and how smaller models can learn from the experience of more capable agents. His work also explores how agents combine evidence across modalities and viewpoints to understand long videos and how they decide where to focus when reasoning time is limited."
+  google_scholar: "9awek3YAAAAJ"
   current: false

@@ -7,14 +7,14 @@ affiliations:
   - { name: 'Mengye Ren',  aff: 'New York University' }
 links:
   code: https://github.com/agentic-learning-ai-lab/llm-verification
+  huggingface: https://huggingface.co/datasets/Jacklu0831/llm-verification-raw
+  poster: /assets/projects/llm-verification/iclr2026-poster-llm-verification.pdf
 bibtex: |
-  @misc{lu2025llmverification,
-    title         = {When Does Verification Pay Off? A Closer Look at LLMs as Solution Verifiers},
-    author        = {Jack Lu and Ryan Teehan and Jinran Jin and Mengye Ren},
-    year          = {2025},
-    eprint        = {2512.02304},
-    archivePrefix = {arXiv},
-    primaryClass  = {cs.CL}
+  @inproceedings{lu2026llmverification,
+    title     = {When Does Verification Pay Off? A Closer Look at LLMs as Solution Verifiers},
+    author    = {Lu, Jack and Teehan, Ryan and Jin, Jinran and Ren, Mengye},
+    booktitle = {ICLR 2026 Workshop on AI with Recursive Self-Improvement},
+    year      = {2026}
   }
 ---
 
@@ -22,7 +22,7 @@ bibtex: |
 
 ## Overview of Our Study {data-toc=Overview}
 
-We describe our experimental setup, the metrics we use to measure verification ability, and the verification settings we study.
+Solver–verifier pairs are a common building block of multi-agent LLM systems, in which one model checks another's work. We describe our experimental setup, the metrics we use to measure verification ability, and the verification settings we study.
 
 ### Models
 
@@ -114,6 +114,8 @@ Across 21 post-trained models, we average verifier accuracy and gain over solver
 ![](results_cross_dataset_task_scatterplots-1.png){width=900}
 
 ## A Checklist for Designing Effective Solver–Verifier Systems {data-toc="Design Checklist"}
+
+The checklist applies to LLM solver–verifier systems, including multi-agent systems in which one model checks another's work.
 
 > - **Use verifier gain, not accuracy, to evaluate a solver–verifier pair.** Verification accuracy can be misleading, while verifier gain strongly predicts actual rejection sampling gains.
 > - **Check whether the task is easier to verify than to solve.** Our experiments find higher gains on logical and mathematical reasoning tasks than on knowledge-recall tasks.

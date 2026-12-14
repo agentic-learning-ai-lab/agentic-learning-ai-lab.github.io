@@ -14,21 +14,24 @@ const MANIFEST_PATH = path.join(ROOT, 'assets-manifest.json');
 
 const ASSET_PATTERNS = [
     'research/*/paper.pdf',
+    'research/*/latex.tar.gz',
     'research/*/assets/**/*.{png,jpg,jpeg,gif,svg,webp}',
     'assets/images/papers/*.{png,jpg,jpeg,gif,webp}',
     'assets/images/people/*.{png,jpg,jpeg,gif,webp}',
     'assets/images/background/*.{png,jpg,jpeg,gif,webp}',
     'assets/images/home/*.{png,jpg,jpeg,gif,webp}',
     'assets/images/thumbnails/*.{png,jpg,jpeg,gif,webp}',
-    'assets/projects/**/*.{png,jpg,jpeg,gif,webp,mp4,pdf,csv}',
+    'assets/projects/**/*.{png,jpg,jpeg,gif,webp,svg,mp4,pdf,css,csv}',
 ];
 
 function globToRegex(glob) {
     let g = glob;
     g = g.replace(/\{([^}]+)\}/g, (_, csv) => '\x00BO' + csv.split(',').join('\x00BX') + '\x00BC');
+    g = g.replace(/\*\*\//g, '\x00DD'); // `**/` also matches zero directories
     g = g.replace(/\*\*/g, '\x00DS');
     g = g.replace(/\*/g, '\x00ST');
     g = g.replace(/[.+^$()|[\]\\]/g, '\\$&');
+    g = g.replace(/\x00DD/g, '(?:.*/)?');
     g = g.replace(/\x00DS/g, '.*');
     g = g.replace(/\x00ST/g, '[^/]*');
     g = g.replace(/\x00BO/g, '(');

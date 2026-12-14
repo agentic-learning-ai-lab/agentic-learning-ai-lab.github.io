@@ -193,6 +193,12 @@
   font-weight: 700;
 }
 
+/* LaTeXML nests text after a bold run (e.g. a \textbf caption title) inside the
+   bold span and marks it ltx_font_medium; without this rule it inherits 700. */
+.arxiv-paper-content .ltx_font_medium {
+  font-weight: 400;
+}
+
 .arxiv-paper-content .ltx_font_sansserif.ltx_font_bold {
   font-family: "Space Mono", "SF Mono", "Monaco", Consolas, "Courier New", ui-monospace, monospace;
   font-weight: 700;
@@ -237,6 +243,53 @@
   background-color: #ffffff;
 }
 
+/* Multi-panel figures (LaTeXML's ltx_flex_* markup): panels sit side
+   by side, 2-4 per row, instead of stacking at full width. Sizes follow
+   LaTeXML's own stylesheet. */
+.arxiv-paper-content .ltx_flex_figure {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.arxiv-paper-content .ltx_flex_figure .ltx_flex_break {
+  flex-basis: 100%;
+  height: 0;
+}
+.arxiv-paper-content .ltx_flex_cell { flex: 1 1 0; min-width: 0; }
+.arxiv-paper-content .ltx_flex_size_2 { max-width: 48%; }
+.arxiv-paper-content .ltx_flex_size_3 { max-width: 32%; }
+.arxiv-paper-content .ltx_flex_size_4,
+.arxiv-paper-content .ltx_flex_size_many { max-width: 24%; }
+
+.arxiv-paper-content .ltx_flex_cell img { width: 100%; }
+
+/* Panel labels over a figure (latexml-lab panel.js): each image and its
+   labels sit in one ltx_panel_box (or, when LaTeXML drops that box inside a
+   minipage, one paragraph), and each label at left/bottom
+   percentages of it. Labels are dark on a white chip, readable where they
+   overhang the image's white canvas in dark mode. */
+.arxiv-paper-content figure.ltx_figure .ltx_panel_box,
+.arxiv-paper-content figure.ltx_figure .ltx_p:has(> .ltx_panel_label) {
+  display: block;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+.arxiv-paper-content .ltx_panel_box > .ltx_p { display: block; }
+.arxiv-paper-content .ltx_panel_label {
+  position: absolute;
+  line-height: 1;
+  font-style: normal;
+  color: #111;
+  background: #fff;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
 .arxiv-paper-content figcaption,
 .arxiv-paper-content .ltx_caption {
   margin-top: 0.75rem;
@@ -258,13 +311,16 @@
 /* Tables */
 .arxiv-paper-content table {
   width: 100%;
-  margin: 0.0rem 0.2rem;
+  margin: 0;
   border-collapse: collapse;
   font-size: 0.9rem;
 }
 
-/* Fix for transformed/scaled tables that can overlap */
-.arxiv-paper-content .ltx_transformed_outer {
+/* Fix for transformed/scaled tables that can overlap. Figures keep
+   LaTeXML's own box layout (rotated labels, side-by-side minipages);
+   see the figure rules below. A table inside a figure is still a table. */
+.arxiv-paper-content .ltx_transformed_outer:not(figure.ltx_figure *),
+.arxiv-paper-content .ltx_transformed_outer:has(.ltx_tabular) {
   display: block !important;
   margin: 1.5rem 0 !important;
   width: 100% !important;
@@ -272,23 +328,82 @@
   overflow: visible;
 }
 
-.arxiv-paper-content .ltx_transformed_inner {
+.arxiv-paper-content .ltx_transformed_inner:not(figure.ltx_figure *),
+.arxiv-paper-content .ltx_transformed_inner:has(.ltx_tabular) {
   transform: none !important;
+  position: static !important;
   display: block !important;
   width: 100%;
 }
 
-.arxiv-paper-content .ltx_inline-block {
+.arxiv-paper-content .ltx_inline-block:not(figure.ltx_figure *),
+.arxiv-paper-content .ltx_inline-block:has(.ltx_tabular) {
   display: block !important;
 }
 
-.arxiv-paper-content table thead {
-  border-bottom: 2px solid var(--fg);
+/* Inside a table cell, a fixed-width box of inline text (e.g. a
+   "± s.d." after the mean) stays on the number's line. Wide tables scroll
+   sideways on narrow screens instead of wrapping. */
+.arxiv-paper-content .ltx_td .ltx_inline-block[style*="width"]:not(:has(.ltx_tabular, .ltx_p, .ltx_para)),
+.arxiv-paper-content .ltx_th .ltx_inline-block[style*="width"]:not(:has(.ltx_tabular, .ltx_p, .ltx_para)) {
+  display: inline-block !important;
+  white-space: nowrap;
+}
+.arxiv-paper-content .ltx_td:has(> .ltx_inline-block[style*="width"]:not(:has(.ltx_tabular, .ltx_p, .ltx_para))) {
+  white-space: nowrap;
+}
+.arxiv-paper-content figure.ltx_table {
+  overflow-x: auto;
 }
 
-.arxiv-paper-content table tbody tr {
-  border-bottom: 1px solid var(--border);
+/* Inside figures, LaTeXML's rules: rotated boxes (e.g. a sideways panel
+   label) and minipages laid out in a row. */
+.arxiv-paper-content figure.ltx_figure .ltx_inline-block { display: inline-block; vertical-align: middle; }
+.arxiv-paper-content figure.ltx_figure .ltx_inline-block:has(> .ltx_minipage + .ltx_minipage) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+/* Phones: side-by-side minipages (a table next to a figure) stack. */
+@media (max-width: 640px) {
+  .arxiv-paper-content .ltx_flex_figure > .ltx_flex_cell:has(> .ltx_minipage) {
+    flex: 1 1 100% !important;
+    max-width: none !important;
+  }
+  .arxiv-paper-content .ltx_flex_figure > .ltx_flex_cell > .ltx_minipage {
+    width: 100% !important;
+  }
+}
+.arxiv-paper-content figure.ltx_figure .ltx_transformed_outer { position: relative; overflow: visible; }
+.arxiv-paper-content figure.ltx_figure .ltx_transformed_inner {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  white-space: nowrap;
+}
+.arxiv-paper-content figure.ltx_figure .ltx_transformed_inner > .ltx_p { margin: 0; padding: 0; }
+
+/* LaTeXML writes some tabulars (e.g. inside \resizebox) as spans;
+   lay them out as tables, like its own ltx.css does. */
+.arxiv-paper-content span.ltx_tabular { display: inline-table; border-collapse: collapse; vertical-align: middle; }
+.arxiv-paper-content span.ltx_tr { display: table-row; }
+.arxiv-paper-content span.ltx_td { display: table-cell; }
+/* A top-level span tabular is the table itself; one nested in a cell
+   (\makecell, \shortstack) stays a compact stack. */
+.arxiv-paper-content span.ltx_tabular:not(.ltx_td *) { display: table; width: 100%; }
+.arxiv-paper-content span.ltx_tabular:not(.ltx_td *) > .ltx_tr > .ltx_td { padding: 0.75rem; }
+
+/* Rules come from the LaTeX source: LaTeXML marks each cell with
+   ltx_border_tt / _bb (\toprule, \bottomrule, \hline\hline),
+   _t / _b (\midrule, \cmidrule, \hline) and _l / _r (vertical rules).
+   Cells are td, th or span elements, all with class ltx_td. */
+.arxiv-paper-content .ltx_td.ltx_border_t { border-top: 1px solid var(--fg); }
+.arxiv-paper-content .ltx_td.ltx_border_tt { border-top: 2px solid var(--fg); }
+.arxiv-paper-content .ltx_td.ltx_border_b { border-bottom: 1px solid var(--fg); }
+.arxiv-paper-content .ltx_td.ltx_border_bb { border-bottom: 2px solid var(--fg); }
+.arxiv-paper-content .ltx_td.ltx_border_l { border-left: 1px solid var(--fg); }
+.arxiv-paper-content .ltx_td.ltx_border_r { border-right: 1px solid var(--fg); }
 
 .arxiv-paper-content table th,
 .arxiv-paper-content table td {
@@ -299,6 +414,28 @@
 .arxiv-paper-content table th {
   font-weight: 600;
 }
+
+/* Column alignment from the tabular spec (l / c / r). */
+.arxiv-paper-content .ltx_td.ltx_align_left { text-align: left; }
+.arxiv-paper-content .ltx_td.ltx_align_center { text-align: center; }
+.arxiv-paper-content .ltx_td.ltx_align_right { text-align: right; }
+
+/* \cmidrule(lr) under a spanning header: paper-view.js splits the rule
+   at the header's edges (LaTeXML marks it as one run of top borders). */
+.arxiv-paper-content .ltx_td.ltx_cmid {
+  border-top: none;
+  position: relative;
+}
+.arxiv-paper-content .ltx_td.ltx_cmid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--fg);
+}
+.arxiv-paper-content .ltx_td.ltx_cmid_l::before { left: 0.4em; }
+.arxiv-paper-content .ltx_td.ltx_cmid_r::before { right: 0.4em; }
 
 /* Math equations */
 .arxiv-paper-content .MathJax,
@@ -640,6 +777,45 @@
   border: 1px solid #e5e5e5;
 }
 
+/* Code listings: one line per .ltx_listingline, wrapped like the PDF's
+   breaklines. The download link LaTeXML adds is not useful here. */
+.arxiv-paper-content .ltx_listing:not(.ltx_float_algorithm .ltx_listing) {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  background-color: var(--card-bg);
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem 0 0.75rem;
+}
+.arxiv-paper-content .ltx_listing_data { display: none; }
+.arxiv-paper-content .ltx_listing:not(.ltx_float_algorithm .ltx_listing) .ltx_listingline {
+  display: block;
+  min-height: 1.5em; /* blank source lines */
+  overflow-wrap: anywhere;
+}
+.arxiv-paper-content .ltx_listing:not(.ltx_float_algorithm .ltx_listing) .ltx_listingline > span {
+  white-space: pre-wrap;
+  font-family: inherit;
+}
+
+/* tcolorbox panels (latexml-lab renders them as plain blocks). */
+.arxiv-paper-content .ltx_tcolorbox {
+  border: 1px solid color-mix(in srgb, var(--accent, #3C81F7) 45%, transparent);
+  border-radius: 6px;
+  margin: 1rem 0;
+  padding: 0 0.9rem 0.6rem;
+  overflow: hidden;
+}
+.arxiv-paper-content .ltx_tcolorbox > .ltx_tcolorbox_title {
+  margin: 0 -0.9rem 0.6rem;
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent, #3C81F7) 10%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent, #3C81F7) 30%, transparent);
+}
+
 /* Paper page metadata styling (outside arxiv-paper-content) */
 /* Style the paper title, authors, and abstract on the main paper page */
 section .text-left.tw-text-4xl {
@@ -771,6 +947,8 @@ section p.tw-text-gray-600 {
 .paper-main-content {
   max-width: 1024px;
   min-width: 0;
+  /* Room between the last appendix and the site footer. */
+  padding-bottom: 6rem;
 }
 
 /* Table of contents list */

@@ -2,13 +2,15 @@
 const path = require('path');
 const yaml = require('js-yaml');
 const fs = require('fs');
+const crypto = require('crypto');
 const handlebarsFactory = require('handlebars');
 const moment = require('moment');
 
 const TEMPLATES_DIR = path.resolve(__dirname, '../templates');
 const ASSETS_MANIFEST_PATH = path.resolve(__dirname, '../assets-manifest.json');
+const SEARCH_INDEX_PATH = path.resolve(__dirname, '../assets/search-index.json');
 
-const { paperJsonLd, personJsonLd, organizationJsonLd } = require('./jsonld');
+const { paperCitationMeta, paperJsonLd, personJsonLd, organizationJsonLd } = require('./jsonld');
 
 // Memoized once-per-process — build_pages.js spawns one templater
 // subprocess per template, so this loads ~7 times per build, ~negligible.
@@ -33,7 +35,7 @@ const _cdnMisses = new Set();
 // returns the CDN URL; miss falls back to the logical path and is
 // tracked in _cdnMisses so the build summary still reports it.
 function resolveCdn(logicalPath) {
-    if (!logicalPath) return '';
+    if (typeof logicalPath !== 'string' || !logicalPath.trim()) return '';
     const manifest = loadAssetsManifest();
     if (manifest[logicalPath]) return manifest[logicalPath];
     _cdnMisses.add(logicalPath);
@@ -68,10 +70,8 @@ function doTemplating(input, output) {
             // the opt-in flag AND the cached arXiv HTML extraction at
             // research/<slug>/paper-content.json — without that file
             // the toggle would fetch a 404'd resource and hang on
-            // 'Loading paper...'. The file exists only for papers an
-            // admin has bootstrapped (npm run build:arxiv); non-arXiv
-            // papers (custom LaTeX, e.g. PhilPapers) skip the HTML
-            // view entirely and just expose paper.pdf via has_pdf_link.
+            // 'Loading paper...'. The file comes from
+            // `npm run paper:build`.
             const paperContentPath = path.join(__dirname, '..', 'research', paper.permalink, 'paper-content.json');
             paper.has_full_paper = !!paper.enable_full_paper && fs.existsSync(paperContentPath);
 
@@ -88,6 +88,11 @@ function doTemplating(input, output) {
             paper.has_pdf_link = paper.has_local_pdf || !!paper.pdf;
 
             paper.jsonLd = paperJsonLd(paper, { cdnUrl: resolveCdn });
+            // arXiv ID for the venue line (arXiv:2508.15717).
+            paper.arxiv_id = ((paper.arxiv || '').match(/\d{4}\.\d{4,5}(v\d+)?/) || [])[0];
+            paper.citationMeta = paperCitationMeta(paper, {
+                pdfUrl: paper.has_local_pdf ? resolveCdn(paper.local_pdf) : paper.pdf,
+            });
 
             fs.writeFileSync(output_new, template(paper));
         }
@@ -178,17 +183,17 @@ function doTemplating(input, output) {
             // usually arXiv's mirror, which we'd rather not send
             // landing-page visitors to. Mirrors the has_local_pdf
             // logic in the paper.hbs branch above.
+            // The manifest comes first: the slim Cloudflare build has no
+            // local paper.pdf, only the manifest entry.
             if (!paper.project_page.links.pdf) {
                 const localPdfPath = path.join(__dirname, '..', 'research', paper.permalink, 'paper.pdf');
-                if (fs.existsSync(localPdfPath)) {
-                    const logical = `/research/${paper.permalink}/paper.pdf`;
-                    const manifest = loadAssetsManifest();
-                    if (manifest[logical]) {
-                        paper.project_page.links.pdf = manifest[logical];
-                    } else {
-                        paper.project_page.links.pdf = logical;
-                        _cdnMisses.add(logical);
-                    }
+                const logical = `/research/${paper.permalink}/paper.pdf`;
+                const manifest = loadAssetsManifest();
+                if (manifest[logical]) {
+                    paper.project_page.links.pdf = manifest[logical];
+                } else if (fs.existsSync(localPdfPath)) {
+                    paper.project_page.links.pdf = logical;
+                    _cdnMisses.add(logical);
                 } else if (paper.pdf) {
                     paper.project_page.links.pdf = paper.pdf;
                 }
@@ -322,10 +327,19 @@ function parseDocuments() {
     // redundant parseDocuments() call the helper used to make.
     const peopleMap = new Map(people.map(p => [p.name, p.permalink]));
 
+    // Content hash of the search index (generate_search_index.js runs
+    // before build:pages). search.js fetches the index with ?v=<hash>, so
+    // each new index is a new URL: the agenticlearning.ai edge cache held
+    // a stale /assets/search-index.json for weeks across deploys.
+    const searchIndexVersion = fs.existsSync(SEARCH_INDEX_PATH)
+        ? crypto.createHash('sha256').update(fs.readFileSync(SEARCH_INDEX_PATH)).digest('hex').slice(0, 12)
+        : '';
+
     return {
         papers, recent_papers,
         people, people_current, people_alumni, peopleMap,
         tags, tagsBySlug, featured_tags, papersByTag, tag_clusters,
+        searchIndexVersion,
     };
 }
 
@@ -357,8 +371,10 @@ function registerHelpers(handlebars, documents) {
     // build/sync_to_r2.js). Falls back to the local path if the manifest
     // doesn't have an entry — graceful degradation lets us migrate
     // templates incrementally without breaking pages mid-migration.
+    handlebars.registerHelper('searchIndexVersion', () => documents.searchIndexVersion);
+
     handlebars.registerHelper('cdnUrl', function (logicalPath) {
-        if (!logicalPath) return '';
+        if (typeof logicalPath !== 'string' || !logicalPath.trim()) return '';
         const manifest = loadAssetsManifest();
         if (manifest[logicalPath]) return manifest[logicalPath];
         _cdnMisses.add(logicalPath);
@@ -391,7 +407,7 @@ function registerHelpers(handlebars, documents) {
         return logicalPath.replace(/\.(png|jpg|jpeg)$/i, '.webp');
     }
     handlebars.registerHelper('pictureCdn', function (logicalPath, options) {
-        if (!logicalPath) return '';
+        if (typeof logicalPath !== 'string' || !logicalPath.trim()) return '';
         const manifest = loadAssetsManifest();
         const hash = (options && options.hash) || {};
 
