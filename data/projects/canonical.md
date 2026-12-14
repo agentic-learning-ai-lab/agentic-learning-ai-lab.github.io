@@ -68,11 +68,29 @@ Canonical generalizes where view-invariant methods fail because it preserves vie
 
 ![Linear decodability of camera azimuth from frozen features: each point at its predicted (cos theta, sin theta), colored by ground-truth azimuth (a viewpoint-aware encoder traces a rainbow-ordered circle). Canonical (left) recovers azimuth near-perfectly (R^2 = 1.00, circular RMSE 0.1 degrees); VILA (right) also recovers azimuth but with more scatter (R^2 = 1.00, 1.8 degrees); ReViWo (center) collapses to a blob (R^2_sin = 0.04, R^2_cos = 0.09, 90.8 degrees), reflecting its view-invariant objective.](analysis_azimuth_prediction.png){width=900}
 
-The same canonicalization is visible directly in pixel space. On the real xArm, we freeze each encoder and train a small decoder to invert the policy-facing feature back to an image with a pixel reconstruction loss; the encoder is never updated, so the decoder can only surface what the feature already encodes. At test time we decode each method's policy-facing feature and check whether it matches the shared canonical view.
+### Reconstruction decoder probe: MetaWorld
+
+The same canonicalization is visible directly in pixel space. For each benchmark, we freeze the encoder and train a small decoder to invert its policy-facing feature back to an image with a pixel reconstruction loss; the encoder is never updated, so the decoder can only surface what the feature already encodes. We score each reconstruction with Delta-SSIM = SSIM(decoded, canonical) - SSIM(decoded, source): a positive value means the reconstruction moves toward the canonical view rather than the camera it came from, independent of overall reconstruction fidelity.
+
+![MetaWorld decoder probe from two in-pool cameras (11 and 180 degrees), three of four tasks shown (see the main results table for the fourth). Canonical's reconstructions track the canonical view from both input cameras; ReViWo and VILA track the source camera instead.](metaworld_decoder.png){width=900}
+
+![Decoder Delta-SSIM by method (ID / OOD), averaged over all four MetaWorld tasks.](metaworld_ssim_table.png){width=420}
+
+### Reconstruction decoder probe: LIBERO-Goal
+
+The same probe on LIBERO-Goal uses a near-pool camera and a far out-of-distribution camera, rather than the main results' 5-camera ID/OOD average.
+
+![LIBERO-Goal decoder probe from a near-pool camera (-20 degrees) and a far out-of-distribution camera (+40 degrees), one of three tasks per row. Canonical's reconstructions move toward the canonical view at both cameras; ReViWo is slightly positive near-pool but negative far OOD, and VILA is negative at both.](libero_decoder.png){width=900}
+
+![Decoder Delta-SSIM by method (near-pool / far OOD), averaged over three LIBERO-Goal tasks.](libero_ssim_table.png){width=420}
+
+### Reconstruction decoder probe: xArm
+
+The same probe extends to the real xArm robot: we train a decoder on real-world policy-facing features and check whether they decode toward the canonical view.
 
 ![xArm decoder probe. From in-distribution (ID) and out-of-distribution (OOD) cameras, we decode each method's policy-facing features back to an image and compare it to the canonical ground-truth view (far left). Canonical is the only method that moves toward the canonical frame; ReViWo's view-invariant features collapse to blur, while VILA reproduces the original source view rather than canonicalizing it. Rows: drawer-close, pick-and-place, button-press.](xarm_decoder.png){width=900}
 
-![Decoder Delta-SSIM by method (ID / OOD). Delta-SSIM = SSIM(decoded, canonical) - SSIM(decoded, source), mean over three tasks; positive means the reconstruction moves toward the canonical view.](ssim_table.png){width=420}
+![Decoder Delta-SSIM by method (ID / OOD), averaged over three xArm tasks.](ssim_table.png){width=420}
 
 ## Conclusion {data-toc=Conclusion}
 
