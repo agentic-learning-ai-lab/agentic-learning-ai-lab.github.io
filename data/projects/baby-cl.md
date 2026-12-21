@@ -25,7 +25,7 @@ BabyCL learns visual representations and word–image associations from a child�
 
 ## How BabyCL learns {data-toc=Method}
 
-<figure class="bc-method">
+<figure>
 <picture>
 <source type="image/webp" srcset="/assets/projects/baby-cl/method-overview.webp">
 <img src="/assets/projects/baby-cl/method-overview.png" alt="Panel A shows a model learning from a chronological video stream split into event segments, with speech aligned to frames. Panel B diagrams the instance, temporal, and cross-modal contrastive objectives." width="1914" height="966" loading="lazy" decoding="async">
@@ -39,11 +39,11 @@ Separate visual and image–text buffers each keep recent examples in a first-in
 
 On Labeled-S four-alternative forced choice (4AFC), the model is given a target word and must pick its referent from four images. BabyCL scores **42.72%**, compared with **40.72%** for Continual CVCL, which uses the same streaming setup and replay but only the image–text objective. The shuffled, 400-epoch offline CVCL reference is still higher at **57.31%**. BabyCL also improves both visual linear probes over Continual CVCL.
 
-<figure class="bc-results">
-<figcaption id="bc-results-caption"><strong>SAYCam benchmark accuracy (%).</strong> Results from the <a href="https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view">NeurIPS 2026 BabyVLM Workshop poster</a>.</figcaption>
+<figure class="paper-fig">
+<figcaption class="paper-cap" id="bc-results-caption"><strong>SAYCam benchmark accuracy (%).</strong> Results from the <a href="https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view">NeurIPS 2026 BabyVLM Workshop poster</a>.</figcaption>
 <p class="tw-text-sm tw-italic sm:tw-hidden">Scroll the table for all benchmarks.</p>
-<div class="bc-results-scroll" role="region" aria-labelledby="bc-results-caption" tabindex="0">
-<table aria-labelledby="bc-results-caption" aria-describedby="bc-results-note">
+<div class="paper-scroll" role="region" aria-labelledby="bc-results-caption" tabindex="0">
+<table class="paper-table" aria-labelledby="bc-results-caption" aria-describedby="bc-results-note">
 <thead>
 <tr><th scope="col">Training method</th><th scope="col"><span class="tw-whitespace-nowrap">Labeled-S</span> 4AFC</th><th scope="col"><span class="tw-whitespace-nowrap">Labeled-S</span> linear</th><th scope="col"><span class="tw-whitespace-nowrap">mini-ImageNet</span> linear</th><th scope="col">Visual <span class="tw-whitespace-nowrap">Two-Word</span> Test</th></tr>
 </thead>
@@ -51,7 +51,7 @@ On Labeled-S four-alternative forced choice (4AFC), the model is given a target 
 <tr><th scope="row">Offline CVCL</th><td>57.31</td><td>60.17</td><td>37.22</td><td>63.08</td></tr>
 <tr><th scope="row">One-Pass CVCL</th><td>27.52</td><td>18.36</td><td>2.92</td><td>52.22</td></tr>
 <tr><th scope="row">Continual CVCL</th><td>40.72</td><td>40.11</td><td>13.32</td><td>58.63</td></tr>
-<tr class="bc-ours"><th scope="row"><strong>BabyCL</strong></th><td>42.72</td><td>44.95</td><td>25.60</td><td>61.32</td></tr>
+<tr class="ours"><th scope="row"><strong>BabyCL</strong></th><td>42.72</td><td>44.95</td><td>25.60</td><td>61.32</td></tr>
 </tbody>
 </table>
 </div>
