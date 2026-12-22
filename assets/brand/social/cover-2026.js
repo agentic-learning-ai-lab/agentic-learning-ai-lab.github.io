@@ -2,7 +2,7 @@
 // Regenerate: node assets/brand/social/cover-2026.js [out.png]
 const sharp = require('sharp');
 const fs = require('fs');
-const W = 1080, H = 1350, OUT = process.argv[2] || require('path').join(__dirname, 'cover-2026-1080x1350.png'), PROBE = !!process.env.PROBE, RDX = -13, RDY = -5, PCX = 540, PCY = 612, PR = 196;
+const W = 1080, H = 1350, OUT = (process.argv[2] && !process.argv[2].startsWith('--')) ? process.argv[2] : require('path').join(__dirname, 'cover-2026-1080x1350.png'), PROBE = !!process.env.PROBE, RDX = -13, RDY = -5, PCX = 540, PCY = 612, PR = 196;
 const C = { ink: '#161616', cream: '#f6f1e4', yellow: '#ffc83d', blue: '#3c81f7', mint: '#5fd3b0', coral: '#ff6b4a', grey: '#9aa0a6' };
 let seed = 3; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -150,13 +150,13 @@ function worldModel5(x0, cy) {
   const snake = [[0.5, 0.5], [0.5, 2.5], [1.5, 2.5], [1.5, 0.5], [2.5, 0.5], [2.5, 2.5]].map(([a, b]) => [mx + a * c, my + b * c]);
   for (let i = 0; i < snake.length - 1; i++) g += line(`M${snake[i][0]} ${snake[i][1]} L${snake[i + 1][0]} ${snake[i + 1][1]}`, 8, gradAt(i / (snake.length - 2)));
   // arrow
-  const ax0 = mx + m + 9, ax1 = ax0 + 20;
-  g += arrow(ax0, cy, (ax0 + ax1) / 2, cy, ax1 + 4, cy);
+  const ax0 = mx + m + 7, ax1 = ax0 + 32;
+  g += arrow(ax0, cy, (ax0 + ax1) / 2, cy, ax1, cy);
   // latent blob
-  const bx = ax1 + 10 + 50, br = 46, p = [];
+  const bx = ax1 + 12 + 50, br = 46, p = [];
   for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, k = 1 + 0.12 * Math.sin(2 * a + 0.6) + 0.06 * Math.sin(5 * a); p.push([bx + br * 1.08 * k * Math.cos(a), cy + br * 0.95 * k * Math.sin(a)]); }
   g += shape(wob(p, true, 0.8), '#bcd4ff', AW);
-  const arc = t => [bx - br * 0.66 + t * br * 1.32, cy + br * 0.36 - t * br * 0.72];
+  const arc = t => [bx - br * 0.5 + t * br * 1.0, cy + br * 0.26 - t * br * 0.52];
   for (let i = 0; i < 20; i++) { const q = arc(i / 20), r = arc((i + 1) / 20); g += line(`M${q[0]} ${q[1]} L${r[0]} ${r[1]}`, 9, gradAt(i / 19)); }
   g += `<circle cx="${arc(0)[0]}" cy="${arc(0)[1]}" r="8" fill="${GRAD[0]}" stroke="${C.ink}" stroke-width="3"/><circle cx="${arc(1)[0]}" cy="${arc(1)[1]}" r="8" fill="${GRAD[3]}" stroke="${C.ink}" stroke-width="3"/>`;
   return g;
@@ -201,7 +201,7 @@ function blob(cx, cy, r) {
   const p = [], q = []; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, k = 1 + 0.18 * Math.sin(3 * a + 1) + 0.08 * Math.sin(5 * a); p.push([cx + r * k * Math.cos(a), cy + r * 0.8 * k * Math.sin(a)]); q.push([cx + (r + 34) * k * Math.cos(a), cy + (r * 0.8 + 34) * k * Math.sin(a)]); }
   let g = line(wob(q, true, 1), 6, C.ink, 'stroke-dasharray="18 14"');
   g += shape(wob(p, true, 1), '#bcd4ff', AW);
-  for (const [dx, dy] of [[-0.45, -0.15], [0.1, -0.35], [0.4, 0.05], [-0.15, 0.3], [0.3, 0.38], [-0.5, 0.25]]) g += `<circle cx="${cx + dx * r}" cy="${cy + dy * r}" r="11" fill="${C.ink}"/>`;
+  for (const [dx, dy] of [[-0.45, -0.15], [0.1, -0.35], [0.4, 0.05], [-0.15, 0.3], [0.3, 0.38], [-0.5, 0.25]]) g += `<circle cx="${cx + dx * r}" cy="${cy + dy * r}" r="7.5" fill="${C.ink}"/>`;
   const sx = cx + 0.1 * r, sy = cy - 0.35 * r;                  // an existing concept (inner dot)
   const dx = cx + r * 1.4, dy = cy - r * 1.68;                    // the new idea, well outside the frontier
   const ex = dx - 28, ey = dy + 20;                               // arrow tip, just short of it
@@ -263,11 +263,11 @@ function tag(x, y, lines, accent, rot) {
 }
 const art = `
   <g>
-    ${worldModel5(104, 950)}
+    ${worldModel5(98, 950)}
     ${adajepa(195, 570, 78)}
     ${script(195, 722, 'AdaJEPA', C.ink, -3, 64, C.cream)}
-    ${egolearn(900, 574, 196)}
-    ${script(890, 722, 'EgoLearn', C.ink, -3, 64, C.cream)}
+    ${egolearn(896, 578, 176)}
+    ${script(885, 722, 'EgoLearn', C.ink, -3, 64, C.cream)}
     ${STYLE === 'D' ? script(215, 1098, 'Temporal|Straightening', C.ink, -3, 64, C.cream) : tag(195, 1130, ['WORLD', 'MODELS'], C.blue, -3)}
     ${grid(450, 848, 182)}
     ${STYLE === 'D' ? script(540, 1098, 'Deletion|Tuning', C.ink, -3, 64, C.cream) : tag(545, 1130, ['DELETION', 'TUNING'], C.coral, 2)}
@@ -335,14 +335,15 @@ const orbit = (() => { const rx = 352, ry = 345, a0 = 170, a1 = 10, pts = []; fo
   const p2 = []; for (let i = 0; i <= 60; i++) { const d = (170 - 160 * i / 60) * Math.PI / 180; p2.push([PCX + rx * Math.cos(d), PCY + ry * Math.sin(d)]); }
   return `<path d="${'M' + p2.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" opacity="0.45"/>`; })();
 const rays = `<circle cx="${PCX}" cy="${PCY}" r="${PR + 24}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+const BX = W / 2 - 8;   // centre the 2026 together with its yellow drop
 const big = `
-  <clipPath id="glyphs"><text x="${W / 2}" y="${BY}" ${T}>2026</text></clipPath>
+  <clipPath id="glyphs"><text x="${BX}" y="${BY}" ${T}>2026</text></clipPath>
   <g filter="url(#rough2)">
-    <text x="${W / 2 + 12}" y="${BY + 12}" ${T} fill="${C.yellow}">2026</text>
-    <text x="${W / 2}" y="${BY}" ${T} fill="${C.ink}">2026</text>
+    <text x="${BX + 12}" y="${BY + 12}" ${T} fill="${C.yellow}">2026</text>
+    <text x="${BX}" y="${BY}" ${T} fill="${C.ink}">2026</text>
     <g clip-path="url(#glyphs)">
-      <text x="${W / 2}" y="${BY}" ${T} fill="none" stroke="${C.cream}" stroke-width="30" stroke-linejoin="round">2026</text>
-      <text x="${W / 2}" y="${BY}" ${T} fill="none" stroke="${C.ink}" stroke-width="23" stroke-linejoin="round">2026</text>
+      <text x="${BX}" y="${BY}" ${T} fill="none" stroke="${C.cream}" stroke-width="30" stroke-linejoin="round">2026</text>
+      <text x="${BX}" y="${BY}" ${T} fill="none" stroke="${C.ink}" stroke-width="23" stroke-linejoin="round">2026</text>
     </g>
   </g>
   ${patch(W / 2, 612, 196)}`;
@@ -351,7 +352,7 @@ const M = 34, frame = `<path d="M0 0 H${W} V${H} H0 Z M${M + 18} ${M} H${W - M -
   <rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" rx="18" fill="none" stroke="${C.ink}" stroke-width="5"/>
   <rect x="${M + 12}" y="${M + 12}" width="${W - 2 * M - 24}" height="${H - 2 * M - 24}" rx="12" fill="none" stroke="${C.ink}" stroke-width="2"/>
   ${[[M + 24, M + 24, 1, 1], [W - M - 24, M + 24, -1, 1], [M + 24, H - M - 24, 1, -1], [W - M - 24, H - M - 24, -1, -1]].map(([x, y, sx, sy]) => `<path d="M ${x} ${y + sy * 30} L ${x} ${y} L ${x + sx * 30} ${y}" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="square"/><circle cx="${x + sx * 14}" cy="${y + sy * 14}" r="4.5" fill="${C.yellow}" stroke="${C.ink}" stroke-width="2"/>`).join('')}`;
-const topline = `<text x="${W / 2}" y="90" font-family="Futura" font-weight="800" font-size="22" letter-spacing="12" text-anchor="middle" fill="${C.ink}">SPECIAL EDITION</text><line x1="300" y1="83" x2="345" y2="83" stroke="${C.ink}" stroke-width="3"/><line x1="735" y1="83" x2="780" y2="83" stroke="${C.ink}" stroke-width="3"/>`;
+const topline = `<text x="${W / 2}" y="90" font-family="Futura" font-weight="800" font-size="22" letter-spacing="12" text-anchor="middle" fill="${C.ink}">SPECIAL EDITION</text><line x1="292" y1="83" x2="336" y2="83" stroke="${C.ink}" stroke-width="3"/><line x1="743" y1="83" x2="787" y2="83" stroke="${C.ink}" stroke-width="3"/>`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
     <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
@@ -366,22 +367,36 @@ async function noise(w, h, scale, blur) {
   return s.extractChannel(0).raw().toBuffer();
 }
 
+// Options: --scale N (raster at N x 1080x1350, e.g. 4 for print), --vector (write a flat-wall SVG: OUT.svg)
+const argScale = process.argv.indexOf('--scale'), S = argScale > 0 ? +process.argv[argScale + 1] : 1, VECTOR = process.argv.includes('--vector');
+const logoSvg = fs.readFileSync(require('path').join(__dirname, '../../images/logos/logo.svg'), 'utf8');
+
 (async () => {
+  if (VECTOR) {
+    // flat warm wall + vignette as vectors; the logo inlined as SVG
+    const inner = logoSvg.replace(/<\?xml[^>]*>/, '').replace(/<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    const lh = 280 * 275 / 1159;
+    const out = svg.replace('<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">', '')
+      .replace(/^<svg[^>]*>/, `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="rgb(236,232,223)"/>`)
+      .replace(/<\/svg>$/, `<svg x="${(W - 280) / 2}" y="1206" width="280" height="${lh}" viewBox="0 0 1159 275">${inner}</svg>` +
+        `<defs><radialGradient id="vig" r="80%"><stop offset="62%" stop-opacity="0"/><stop offset="100%" stop-color="#4a3c28" stop-opacity="0.18"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#vig)"/></svg>`);
+    const f = OUT.replace(/\.png$/, '') + '.svg'; fs.writeFileSync(f, out); console.log('wrote', f); return;
+  }
+  const WS = Math.round(W * S), HS = Math.round(H * S);
   // wall: warm light concrete
-  const n1 = await noise(W, H, 1, 0.5), n2 = await noise(W, H, 140, 40);
-  const px = Buffer.alloc(W * H * 3);
-  for (let i = 0; i < W * H; i++) { const v = (n1[i] - 128) * 0.09 + (n2[i] - 128) * 0.08; px[i * 3] = Math.min(255, 238 + v); px[i * 3 + 1] = Math.min(255, 234 + v); px[i * 3 + 2] = Math.min(255, 225 + v); }
-  const wall = await sharp(px, { raw: { width: W, height: H, channels: 3 } }).png().toBuffer();
+  const n1 = await noise(WS, HS, 1, 0.5 * S), n2 = await noise(WS, HS, 140 * S, 40 * S);
+  const px = Buffer.alloc(WS * HS * 3);
+  for (let i = 0; i < WS * HS; i++) { const v = (n1[i] - 128) * 0.09 + (n2[i] - 128) * 0.08; px[i * 3] = Math.min(255, 238 + v); px[i * 3 + 1] = Math.min(255, 234 + v); px[i * 3 + 2] = Math.min(255, 225 + v); }
+  const wall = await sharp(px, { raw: { width: WS, height: HS, channels: 3 } }).png().toBuffer();
   // paint layer: overspray halo + speckled core so the wall shows through
-  const paint = await sharp(Buffer.from(svg)).png().toBuffer();
-  const halo = await sharp(paint).blur(7).linear([1, 1, 1, 0.25], [0, 0, 0, 0]).png().toBuffer();
-  const r = await sharp(paint).raw().toBuffer({ resolveWithObject: true }); const sp = await noise(W, H, 1, 0.3);
-  for (let i = 0; i < W * H; i++) r.data[i * 4 + 3] = Math.round(r.data[i * 4 + 3] * (0.82 + 0.18 * sp[i] / 255));
+  const paint = await sharp(Buffer.from(svg), { density: 72 * S }).resize(WS, HS).png().toBuffer();
+  const halo = await sharp(paint).blur(7 * S).linear([1, 1, 1, 0.25], [0, 0, 0, 0]).png().toBuffer();
+  const r = await sharp(paint).raw().toBuffer({ resolveWithObject: true }); const sp = await noise(WS, HS, 1, 0.3 * S);
+  for (let i = 0; i < WS * HS; i++) r.data[i * 4 + 3] = Math.round(r.data[i * 4 + 3] * (0.82 + 0.18 * sp[i] / 255));
   const core = await sharp(r.data, { raw: r.info }).png().toBuffer();
-  // logo, top
-  const lw = 430, logo = await sharp(fs.readFileSync(require('path').join(__dirname, '../../images/logos/logo.svg')), { density: 300 }).resize({ width: lw }).png().toBuffer();
-  const lmeta = await sharp(logo).metadata(); const cut = Math.round(lmeta.width * 0.27); const wordmark0 = await sharp(logo).extract({ left: cut, top: 0, width: lmeta.width - cut, height: lmeta.height }).toBuffer(); const wordmark = await sharp(wordmark0).resize({ width: 250 }).toBuffer(); const wmW = 250; const signoff = await sharp(logo).resize({ width: 280 }).toBuffer();
-  const vig = Buffer.from(`<svg width="${W}" height="${H}"><defs><radialGradient id="v" r="80%"><stop offset="62%" stop-opacity="0"/><stop offset="100%" stop-color="#4a3c28" stop-opacity="0.25"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#v)"/></svg>`);
-  await sharp(wall).composite([{ input: halo, blend: 'multiply' }, { input: core }, { input: signoff, left: Math.round((W - 280) / 2), top: 1206 }, { input: vig, blend: 'multiply' }]).png().toFile(OUT);
-  console.log('wrote', OUT);
+  // logo sign-off, bottom
+  const signoff = await sharp(Buffer.from(logoSvg), { density: 300 * S }).resize({ width: Math.round(280 * S) }).png().toBuffer();
+  const vig = Buffer.from(`<svg width="${WS}" height="${HS}" viewBox="0 0 ${W} ${H}"><defs><radialGradient id="v" r="80%"><stop offset="62%" stop-opacity="0"/><stop offset="100%" stop-color="#4a3c28" stop-opacity="0.25"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#v)"/></svg>`);
+  await sharp(wall).composite([{ input: halo, blend: 'multiply' }, { input: core }, { input: signoff, left: Math.round((W - 280) / 2 * S), top: Math.round(1206 * S) }, { input: vig, blend: 'multiply' }]).png().toFile(OUT);
+  console.log('wrote', OUT, WS + 'x' + HS);
 })();

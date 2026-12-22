@@ -32,3 +32,5 @@ The current URLs are in the repo's `assets-manifest.json`; look up
 `cover-2026-1080x1350.png` is the Instagram cover (4:5) for the lab's
 2026 year in review. `cover-2026.js` draws it; rerun
 `node assets/brand/social/cover-2026.js` to regenerate after an edit.
+For print, `--scale 4` writes a 4320x5400 PNG and `--vector` writes an SVG
+with a flat wall (no grain); print that SVG to PDF from Chrome.
