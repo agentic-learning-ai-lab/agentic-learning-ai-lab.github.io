@@ -26,3 +26,9 @@ Filename pattern: `agent-mark-<size>-<padding>[-white].png`
 Each file is content-addressed on `cdn.agenticlearning.ai/<hash>/<file>.png`.
 The current URLs are in the repo's `assets-manifest.json`; look up
 `/assets/brand/social/<file>.png`. They're immutable — safe to bookmark.
+
+## 2026 cover
+
+`cover-2026-1080x1350.png` is the Instagram cover (4:5) for the lab's
+2026 year in review. `cover-2026.js` draws it; rerun
+`node assets/brand/social/cover-2026.js` to regenerate after an edit.
