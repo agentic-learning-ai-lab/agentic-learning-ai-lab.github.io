@@ -351,7 +351,7 @@ const M = 34, frame = `<path d="M0 0 H${W} V${H} H0 Z M${M + 18} ${M} H${W - M -
   <rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" rx="18" fill="none" stroke="${C.ink}" stroke-width="5"/>
   <rect x="${M + 12}" y="${M + 12}" width="${W - 2 * M - 24}" height="${H - 2 * M - 24}" rx="12" fill="none" stroke="${C.ink}" stroke-width="2"/>
   ${[[M + 24, M + 24, 1, 1], [W - M - 24, M + 24, -1, 1], [M + 24, H - M - 24, 1, -1], [W - M - 24, H - M - 24, -1, -1]].map(([x, y, sx, sy]) => `<path d="M ${x} ${y + sy * 30} L ${x} ${y} L ${x + sx * 30} ${y}" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="square"/><circle cx="${x + sx * 14}" cy="${y + sy * 14}" r="4.5" fill="${C.yellow}" stroke="${C.ink}" stroke-width="2"/>`).join('')}`;
-const topline = `<text x="${W / 2}" y="90" font-family="Futura" font-weight="800" font-size="22" letter-spacing="12" text-anchor="middle" fill="${C.ink}">SPECIAL EDITION</text><line x1="300" y1="83" x2="345" y2="83" stroke="${C.ink}" stroke-width="3"/><line x1="735" y1="83" x2="780" y2="83" stroke="${C.ink}" stroke-width="3"/>`;
+const topline = `<text x="${W / 2}" y="90" font-family="Futura" font-weight="800" font-size="22" letter-spacing="12" text-anchor="middle" fill="${C.ink}">SPECIAL EDITION</text><line x1="292" y1="83" x2="336" y2="83" stroke="${C.ink}" stroke-width="3"/><line x1="743" y1="83" x2="787" y2="83" stroke="${C.ink}" stroke-width="3"/>`;
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
   <defs>
     <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
