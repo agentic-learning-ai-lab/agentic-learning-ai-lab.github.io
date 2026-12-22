@@ -25,30 +25,30 @@ BabyCL learns visual representations and word–image associations from a child�
 
 ## How BabyCL learns {data-toc=Method}
 
-<ol role="list" class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-3 tw-gap-3 !tw-list-none !tw-pl-0" aria-label="BabyCL training pipeline">
-  <li class="tw-rounded-lg tw-bg-[var(--card-bg)] tw-p-4 !tw-m-0"><strong class="tw-block tw-mb-1">Watch in order</strong><span>Read headcam frames and aligned speech as one chronological stream.</span></li>
-  <li class="tw-rounded-lg tw-bg-[var(--card-bg)] tw-p-4 !tw-m-0"><strong class="tw-block tw-mb-1">Group frames into events</strong><span>Cluster nearby frames into segments, adjusting boundaries to avoid cutting through utterances.</span></li>
-  <li class="tw-rounded-lg tw-bg-[var(--card-bg)] tw-p-4 !tw-m-0"><strong class="tw-block tw-mb-1">Replay and learn</strong><span>Sample from separate visual and image–text memories to train a shared visual encoder.</span></li>
-</ol>
+![BabyCL training overview. A randomly initialized model processes the headcam stream once, in order, and event boundaries are adjusted to avoid splitting utterances.](method-overview.png)
 
-Both replay memories keep recent examples in a first-in, first-out buffer and retain a longer history through reservoir sampling. A replayed frame can be used for **instance contrast** (different views of the same frame), **event-level supervised contrast** (frames grouped by the automatically discovered event labels), or **image–text contrast** (frames paired with utterances).
+Separate visual and image–text buffers each keep recent examples in a first-in, first-out buffer and older examples through reservoir sampling. **Instance contrast** pairs two views of a frame, **event-level supervised contrast** groups frames by their discovered event labels, and **image–text contrast** aligns frames with their matching utterances.
 
 ## Word learning and visual recognition {data-toc=Results}
 
 On Labeled-S four-alternative forced choice (4AFC), the model is given a target word and must pick its referent from four images. BabyCL scores **42.72%**, compared with **40.72%** for Continual CVCL, which uses the same streaming setup and replay but only the image–text objective. The shuffled, 400-epoch offline CVCL reference is still higher at **57.31%**. BabyCL also improves both visual linear probes over Continual CVCL.
 
-<div class="tw-max-w-full tw-overflow-x-auto" role="region" aria-label="SAYCam benchmark results" tabindex="0">
-
-| Training method | Labeled-S 4AFC | Labeled-S linear | mini-ImageNet linear | Visual Two-Word Test |
-| :-- | --: | --: | --: | --: |
-| Offline CVCL | 57.31 | 60.17 | 37.22 | 63.08 |
-| One-Pass CVCL | 27.52 | 18.36 | 2.92 | 52.22 |
-| Continual CVCL | 40.72 | 40.11 | 13.32 | 58.63 |
-| **BabyCL** | 42.72 | 44.95 | 25.60 | 61.32 |
-
+<figure class="paper-fig">
+<figcaption class="paper-cap" id="bc-results-caption"><strong>SAYCam benchmark accuracy (%).</strong> Results from the <a href="https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view">NeurIPS 2026 BabyVLM Workshop poster</a>. Offline CVCL trains for 400 shuffled epochs; it is a non-streaming reference, not a matched chronological baseline.</figcaption>
+<div class="paper-scroll" role="region" aria-labelledby="bc-results-caption" tabindex="0">
+<table class="paper-table" aria-labelledby="bc-results-caption">
+<thead>
+<tr><th scope="col">Training method</th><th scope="col"><span class="tw-whitespace-nowrap">Labeled-S</span> 4AFC</th><th scope="col"><span class="tw-whitespace-nowrap">Labeled-S</span> linear</th><th scope="col"><span class="tw-whitespace-nowrap">mini-ImageNet</span> linear</th><th scope="col">Visual <span class="tw-whitespace-nowrap">Two-Word</span> Test</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Offline CVCL</th><td>57.31</td><td>60.17</td><td>37.22</td><td>63.08</td></tr>
+<tr><th scope="row">One-Pass CVCL</th><td>27.52</td><td>18.36</td><td>2.92</td><td>52.22</td></tr>
+<tr><th scope="row">Continual CVCL</th><td>40.72</td><td>40.11</td><td>13.32</td><td>58.63</td></tr>
+<tr class="ours"><th scope="row"><strong>BabyCL</strong></th><td>42.72</td><td>44.95</td><td>25.60</td><td>61.32</td></tr>
+</tbody>
+</table>
 </div>
-
-*Accuracy (%) as shown on the [NeurIPS 2026 BabyVLM Workshop poster](https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view). Offline CVCL is a non-streaming reference, not a matched chronological baseline.*
+</figure>
 
 ## Segment retrieval and word localization {data-toc=Visualizations}
 
