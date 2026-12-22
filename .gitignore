@@ -38,6 +38,10 @@ assets/images/papers/*.jpg
 assets/images/papers/*.jpeg
 assets/images/papers/*.gif
 assets/images/papers/*.webp
+# Brand assets (social avatars, covers) live on R2
+assets/brand/**/*.png
+assets/brand/**/*.jpg
+assets/brand/**/*.jpeg
 assets/images/people/*.png
 assets/images/people/*.jpg
 assets/images/people/*.jpeg
