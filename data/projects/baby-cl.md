@@ -7,7 +7,7 @@ affiliations:
   - { name: 'Mengye Ren', aff: 'New York University' }
 links:
   code: https://github.com/egolearn/egolearn
-  poster: https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view
+  poster: /assets/projects/baby-cl/neurips2026-poster-baby-cl.pdf
 bibtex: |
   @article{jiang2026continual,
     title = {Continual Visual and Verbal Learning Through a Child's Egocentric Input},
@@ -34,7 +34,7 @@ Separate visual and image–text buffers each keep recent examples in a first-in
 On Labeled-S four-alternative forced choice (4AFC), the model is given a target word and must pick its referent from four images. BabyCL scores **42.72%**, compared with **40.72%** for Continual CVCL, which uses the same streaming setup and replay but only the image–text objective. The shuffled, 400-epoch offline CVCL reference is still higher at **57.31%**. BabyCL also improves both visual linear probes over Continual CVCL.
 
 <figure class="paper-fig">
-<figcaption class="paper-cap" id="bc-results-caption"><strong>SAYCam benchmark accuracy (%).</strong> Results from the <a href="https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view">NeurIPS 2026 BabyVLM Workshop poster</a>. Offline CVCL trains for 400 shuffled epochs; it is a non-streaming reference, not a matched chronological baseline.</figcaption>
+<figcaption class="paper-cap" id="bc-results-caption"><strong>SAYCam benchmark accuracy (%).</strong> Results from the <a href="/assets/projects/baby-cl/neurips2026-poster-baby-cl.pdf">NeurIPS 2026 BabyVLM Workshop poster</a>. Offline CVCL trains for 400 shuffled epochs; it is a non-streaming reference, not a matched chronological baseline.</figcaption>
 <div class="paper-scroll" role="region" aria-labelledby="bc-results-caption" tabindex="0">
 <table class="paper-table" aria-labelledby="bc-results-caption">
 <thead>
