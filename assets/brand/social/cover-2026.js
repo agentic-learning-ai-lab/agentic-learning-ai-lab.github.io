@@ -266,7 +266,7 @@ const art = `
     ${worldModel5(98, 950)}
     ${adajepa(195, 570, 78)}
     ${script(195, 722, 'AdaJEPA', C.ink, -3, 64, C.cream)}
-    ${egolearn(885, 574, 196)}
+    ${egolearn(896, 578, 176)}
     ${script(885, 722, 'EgoLearn', C.ink, -3, 64, C.cream)}
     ${STYLE === 'D' ? script(215, 1098, 'Temporal|Straightening', C.ink, -3, 64, C.cream) : tag(195, 1130, ['WORLD', 'MODELS'], C.blue, -3)}
     ${grid(450, 848, 182)}
