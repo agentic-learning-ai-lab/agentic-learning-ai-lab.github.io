@@ -7,6 +7,8 @@ affiliations:
   - { name: 'Zifan Zhao',       aff: 'New York University', url: 'http://zifanzhao.com/' }
   - { name: 'Mengye Ren',       aff: 'New York University' }
 links:
+  arxiv: https://arxiv.org/abs/2612.31736
+  pdf: https://cdn.agenticlearning.ai/78fc7125843d5d20/canonical-2026.pdf
   code: https://github.com/agentic-learning-ai-lab/canonical
   huggingface: https://huggingface.co/datasets/agentic-learning-ai-lab/canonical
 bibtex: |
