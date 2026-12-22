@@ -25,13 +25,7 @@ BabyCL learns visual representations and word–image associations from a child�
 
 ## How BabyCL learns {data-toc=Method}
 
-<figure>
-<picture>
-<source type="image/webp" srcset="/assets/projects/baby-cl/method-overview.webp">
-<img src="/assets/projects/baby-cl/method-overview.png" alt="Panel A shows a model learning from a chronological video stream split into event segments, with speech aligned to frames. Panel B diagrams the instance, temporal, and cross-modal contrastive objectives." width="1914" height="966" loading="lazy" decoding="async">
-</picture>
-<figcaption><strong>BabyCL training overview.</strong> A randomly initialized model processes the headcam stream once in order. Event boundaries are adjusted to avoid splitting utterances. <a href="/assets/projects/baby-cl/method-overview.png">Open full-size diagram</a>.</figcaption>
-</figure>
+![BabyCL training overview. A randomly initialized model processes the headcam stream once, in order, and event boundaries are adjusted to avoid splitting utterances.](method-overview.png)
 
 Separate visual and image–text buffers each keep recent examples in a first-in, first-out buffer and older examples through reservoir sampling. **Instance contrast** pairs two views of a frame, **event-level supervised contrast** groups frames by their discovered event labels, and **image–text contrast** aligns frames with their matching utterances.
 
@@ -40,10 +34,9 @@ Separate visual and image–text buffers each keep recent examples in a first-in
 On Labeled-S four-alternative forced choice (4AFC), the model is given a target word and must pick its referent from four images. BabyCL scores **42.72%**, compared with **40.72%** for Continual CVCL, which uses the same streaming setup and replay but only the image–text objective. The shuffled, 400-epoch offline CVCL reference is still higher at **57.31%**. BabyCL also improves both visual linear probes over Continual CVCL.
 
 <figure class="paper-fig">
-<figcaption class="paper-cap" id="bc-results-caption"><strong>SAYCam benchmark accuracy (%).</strong> Results from the <a href="https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view">NeurIPS 2026 BabyVLM Workshop poster</a>.</figcaption>
-<p class="tw-text-sm tw-italic sm:tw-hidden">Scroll the table for all benchmarks.</p>
+<figcaption class="paper-cap" id="bc-results-caption"><strong>SAYCam benchmark accuracy (%).</strong> Results from the <a href="https://drive.google.com/file/d/1lJ-mG4zV27-wvkAEgQHKu5aFc7w9sdx6/view">NeurIPS 2026 BabyVLM Workshop poster</a>. Offline CVCL trains for 400 shuffled epochs; it is a non-streaming reference, not a matched chronological baseline.</figcaption>
 <div class="paper-scroll" role="region" aria-labelledby="bc-results-caption" tabindex="0">
-<table class="paper-table" aria-labelledby="bc-results-caption" aria-describedby="bc-results-note">
+<table class="paper-table" aria-labelledby="bc-results-caption">
 <thead>
 <tr><th scope="col">Training method</th><th scope="col"><span class="tw-whitespace-nowrap">Labeled-S</span> 4AFC</th><th scope="col"><span class="tw-whitespace-nowrap">Labeled-S</span> linear</th><th scope="col"><span class="tw-whitespace-nowrap">mini-ImageNet</span> linear</th><th scope="col">Visual <span class="tw-whitespace-nowrap">Two-Word</span> Test</th></tr>
 </thead>
@@ -55,7 +48,6 @@ On Labeled-S four-alternative forced choice (4AFC), the model is given a target 
 </tbody>
 </table>
 </div>
-<p id="bc-results-note">Offline CVCL trains for 400 shuffled epochs. It is a non-streaming reference, not a matched chronological baseline.</p>
 </figure>
 
 ## Segment retrieval and word localization {data-toc=Visualizations}
