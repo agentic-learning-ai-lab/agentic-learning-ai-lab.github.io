@@ -335,14 +335,15 @@ const orbit = (() => { const rx = 352, ry = 345, a0 = 170, a1 = 10, pts = []; fo
   const p2 = []; for (let i = 0; i <= 60; i++) { const d = (170 - 160 * i / 60) * Math.PI / 180; p2.push([PCX + rx * Math.cos(d), PCY + ry * Math.sin(d)]); }
   return `<path d="${'M' + p2.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round" opacity="0.45"/>`; })();
 const rays = `<circle cx="${PCX}" cy="${PCY}" r="${PR + 24}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+const BX = W / 2 - 8;   // centre the 2026 together with its yellow drop
 const big = `
-  <clipPath id="glyphs"><text x="${W / 2}" y="${BY}" ${T}>2026</text></clipPath>
+  <clipPath id="glyphs"><text x="${BX}" y="${BY}" ${T}>2026</text></clipPath>
   <g filter="url(#rough2)">
-    <text x="${W / 2 + 12}" y="${BY + 12}" ${T} fill="${C.yellow}">2026</text>
-    <text x="${W / 2}" y="${BY}" ${T} fill="${C.ink}">2026</text>
+    <text x="${BX + 12}" y="${BY + 12}" ${T} fill="${C.yellow}">2026</text>
+    <text x="${BX}" y="${BY}" ${T} fill="${C.ink}">2026</text>
     <g clip-path="url(#glyphs)">
-      <text x="${W / 2}" y="${BY}" ${T} fill="none" stroke="${C.cream}" stroke-width="30" stroke-linejoin="round">2026</text>
-      <text x="${W / 2}" y="${BY}" ${T} fill="none" stroke="${C.ink}" stroke-width="23" stroke-linejoin="round">2026</text>
+      <text x="${BX}" y="${BY}" ${T} fill="none" stroke="${C.cream}" stroke-width="30" stroke-linejoin="round">2026</text>
+      <text x="${BX}" y="${BY}" ${T} fill="none" stroke="${C.ink}" stroke-width="23" stroke-linejoin="round">2026</text>
     </g>
   </g>
   ${patch(W / 2, 612, 196)}`;
