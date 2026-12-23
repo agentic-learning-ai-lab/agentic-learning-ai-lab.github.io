@@ -1,0 +1,67 @@
+/* Per-project styles for canonical.
+
+   xArm rollout row: 3 tasks side by side, each its own .project-carousel
+   instance (the shared widget supports multiple independent instances per
+   page) cycling through that task's 3 held-out camera-angle recordings.
+   Collapses to 1 column on phones. */
+.canon-xarm-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+@media (max-width: 900px) {
+    /* Collapse well before 3 narrow columns get uncomfortably small again
+       (Codex-flagged, 2026-12-15: the old 720px threshold left an awkward
+       721-900px zone where columns shrink toward the original bug). */
+    .canon-xarm-row { grid-template-columns: 1fr; }
+}
+/* The shared .project-carousel widget reserves 6rem of side padding for its
+   chevron buttons (css/index.css ~L1242) -- sized for ONE full-width carousel
+   per page. Packed 3-up into a ~283px grid column, that padding alone eats
+   192 of 283px, leaving the video at ~79px (measured, confirmed 2026-12-15).
+   Fix: drop the side padding to near zero and move the buttons to overlay on
+   top of the video instead of sitting in a dedicated gutter. */
+.canon-xarm-row .project-carousel {
+    padding: 0 0 2.5rem;
+    max-width: 100%;
+    margin: 0;
+}
+.canon-xarm-row .project-carousel-prev,
+.canon-xarm-row .project-carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    border-radius: 50%;
+    color: #fff;
+    width: 1.75rem;
+    height: 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+.canon-xarm-row .project-carousel-prev { left: 0.4rem; }
+.canon-xarm-row .project-carousel-next { right: 0.4rem; }
+.canon-xarm-row .project-carousel video {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    border-radius: 0.25rem;
+}
+.canon-task-label {
+    text-align: center;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+}
+/* Codex-flagged, 2026-12-15: this override's higher specificity (extra
+   .canon-xarm-row ancestor) otherwise beats the shared widget's own
+   @media (max-width: 768px) rule that hides the chevrons in favor of touch
+   swipe (css/index.css ~L1360). Restore that intent here explicitly. */
+@media (max-width: 768px) {
+    .canon-xarm-row .project-carousel-prev,
+    .canon-xarm-row .project-carousel-next {
+        display: none;
+    }
+}
